@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İmpuls Oluşumu ve Uyartı Alımı - Naci Karhan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        body { font-family: 'Outfit', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .timer-red { color: #ef4444; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .option-btn:disabled { cursor: not-allowed; }
+    </style>
+</head>
+<body class="bg-indigo-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-indigo-700 text-white p-6 shadow-2xl">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Uyartı & İmpuls Mekanizması</h1>
+                    <p class="text-xs text-indigo-200 font-medium">AYT Biyoloji | Naci Karhan Serisi</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex gap-3">
+                <button onclick="showTab('kesfet')" class="px-4 py-2 rounded-xl hover:bg-white/10 transition font-semibold">Keşfet</button>
+                <button onclick="showTab('ozet')" class="px-4 py-2 rounded-xl hover:bg-white/10 transition font-semibold">Özet</button>
+                <button onclick="startQuiz()" class="px-5 py-2 rounded-xl bg-amber-400 text-indigo-900 font-bold shadow-lg hover:bg-amber-300 transition">Kendini Dene</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="flex-grow p-4 md:p-8 max-w-4xl mx-auto w-full">
+        
+        <!-- KEŞFET SEKMESİ -->
+        <div id="kesfet" class="tab-content active space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-indigo-100">
+                <h2 class="text-2xl font-bold text-indigo-800 mb-4 flex items-center gap-2">
+                    🧠 Reseptörlerin Dünyası
+                </h2>
+                <p class="text-slate-600 mb-6 leading-relaxed italic">
+                    Çevremizdeki fiziksel veya kimyasal değişimleri sinir hücrelerinin anlayacağı dile (impulsa) çeviren özelleşmiş yapılara <b>reseptör</b> diyoruz.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                        <span class="text-2xl mb-2 block">👁️ Fotoreseptör</span>
+                        <p class="text-xs font-bold text-blue-800 uppercase mb-1">Işık Uyarısı</p>
+                        <p class="text-sm text-slate-700">Gözde bulunur. Retinadaki çubuk ve koni hücreleri örnektir.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-yellow-50 border border-yellow-100">
+                        <span class="text-2xl mb-2 block">👂 Mekanoreseptör</span>
+                        <p class="text-xs font-bold text-yellow-800 uppercase mb-1">Basınç & Ses</p>
+                        <p class="text-sm text-slate-700">Deri (dokunma) ve Kulakta (ses dalgaları) yoğunlaşmıştır.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
+                        <span class="text-2xl mb-2 block">👃 Kemoreseptör</span>
+                        <p class="text-xs font-bold text-rose-800 uppercase mb-1">Kimyasal Çözünme</p>
+                        <p class="text-sm text-slate-700">Burun ve dilde bulunur. Maddenin sıvı içinde çözünmesi şarttır!</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+                        <span class="text-2xl mb-2 block">🌡️ Termoreseptör</span>
+                        <p class="text-xs font-bold text-indigo-800 uppercase mb-1">Sıcaklık Değişimi</p>
+                        <p class="text-sm text-slate-700">Derideki sıcak ve soğuğu algılayan Krause ve Ruffini cisimcikleri.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-indigo-100">
+                <h3 class="text-xl font-bold text-indigo-800 mb-4">İmpuls İletim Kuralları</h3>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-indigo-100 text-indigo-600 p-2 rounded-full font-bold">1</div>
+                        <p class="text-sm text-slate-700"><b>Eşik Değer:</b> Bir nöronda impuls oluşması için gereken minimum uyarı şiddetidir.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-indigo-100 text-indigo-600 p-2 rounded-full font-bold">2</div>
+                        <p class="text-sm text-slate-700"><b>Ya Hep Ya Hiç:</b> Eşik değerin altındaki uyarılara tepki verilmez, üstündekilere ise hep aynı maksimum şiddetle cevap verilir.</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="showTab('ozet')" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-bold hover:bg-indigo-700 transition shadow-lg">Hızlı Özet ve Tüyolara Geç →</button>
+        </div>
+
+        <!-- ÖZET SEKMESİ -->
+        <div id="ozet" class="tab-content space-y-6">
+            <div class="bg-indigo-900 text-white p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg width="100" height="100" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+                </div>
+                <h2 class="text-2xl font-black mb-6 border-b border-indigo-500 pb-2">Naci Hoca'dan AYT Tüyoları</h2>
+                <div class="space-y-4">
+                    <div class="flex gap-4 items-center bg-white/10 p-4 rounded-xl">
+                        <div class="text-3xl">🚫</div>
+                        <p class="text-sm"><b>KRİTİK HATA:</b> "Tüm duyular talamusa uğrar" cümlesi yanlıştır. <b>KOKU DUYUSU</b> talamusa uğramadan doğrudan beyin kabuğuna gider.</p>
+                    </div>
+                    <div class="flex gap-4 items-center bg-white/10 p-4 rounded-xl">
+                        <div class="text-3xl">🚀</div>
+                        <p class="text-sm">Uyarının şiddeti artarsa (ılık su yerine sıcak su) impulsun <b>HIZI DEĞİŞMEZ</b>. Sadece birim zamanda geçen impuls <b>SAYISI (FREKANSI)</b> artar.</p>
+                    </div>
+                    <div class="flex gap-4 items-center bg-white/10 p-4 rounded-xl">
+                        <div class="text-3xl">🔋</div>
+                        <p class="text-sm">İmpuls iletimi sırasında <b>ATP, Glikoz ve Oksijen</b> harcanır; <b>Isı ve CO2</b> miktarı artar. Yani impuls iletimi aktiftir.</p>
+                    </div>
+                </div>
+                <button onclick="startQuiz()" class="mt-8 w-full bg-amber-400 text-indigo-900 py-4 rounded-2xl font-black text-xl hover:bg-amber-300 transition shadow-xl">KENDİNİ DENE MARATONU BAŞLASIN!</button>
+            </div>
+        </div>
+
+        <!-- QUIZ SEKMESİ -->
+        <div id="quiz" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-2xl shadow-sm text-center">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Soru</p>
+                    <p class="text-xl font-black text-indigo-600" id="question-counter">1 / 10</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm text-center">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Kalan Süre</p>
+                    <p class="text-xl font-black" id="timer">30s</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm text-center">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Puan</p>
+                    <p class="text-xl font-black text-emerald-600" id="current-score">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-indigo-50">
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-8 leading-snug" id="question-text">Soru metni yükleniyor...</h3>
+                <div class="grid gap-3" id="options-container">
+                    <!-- Seçenekler buraya -->
+                </div>
+                
+                <div id="explanation-container" class="hidden mt-8 p-6 bg-indigo-50 border-l-4 border-indigo-600 rounded-r-xl">
+                    <p class="text-xs font-black text-indigo-600 mb-2 uppercase tracking-widest">Çözüm analizi</p>
+                    <p class="text-slate-700 italic text-sm" id="explanation-text"></p>
+                    <button id="next-btn" class="mt-6 w-full md:w-auto ml-auto block bg-indigo-700 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-800 transition">Sıradaki Soru →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SONUÇ SEKMESİ -->
+        <div id="sonuc" class="tab-content text-center">
+            <div class="bg-white p-10 rounded-[3rem] shadow-2xl border-b-8 border-indigo-600">
+                <div class="w-24 h-24 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </div>
+                <h2 class="text-3xl font-black text-slate-800 mb-2">Sınav Tamamlandı!</h2>
+                <div class="flex justify-center gap-8 my-8">
+                    <div>
+                        <p class="text-4xl font-black text-indigo-600" id="final-score">0</p>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Toplam Puan</p>
+                    </div>
+                    <div class="w-px bg-slate-100"></div>
+                    <div>
+                        <p class="text-4xl font-black text-indigo-600" id="final-correct">0</p>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Doğru Sayısı</p>
+                    </div>
+                </div>
+                <div id="eval-box" class="p-6 bg-indigo-50 rounded-2xl mb-8 border border-indigo-100 italic text-slate-700"></div>
+                <button onclick="location.reload()" class="bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold hover:bg-black transition shadow-lg flex items-center gap-2 mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Tekrar Çöz
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-8 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-indigo-600 font-black text-lg tracking-wider mb-1">🎯 Tasarım: Naci Karhan</p>
+            <p class="text-slate-400 text-[10px] font-bold uppercase">Biyoloji Etkileşimli Sınav Hazırlama Asistanı v2.0</p>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                q: "Bir insanın burnundaki kemoreseptörlerin uyarılabilmesi için koku moleküllerinin hangi fiziksel değişimi geçirmesi zorunludur?",
+                a: ["İyonlaşması", "Mukus içinde çözünmesi", "Aktif taşıma ile hücreye girmesi", "Gaz halinden sıvı hale geçmesi", "Talamusa ulaşması"],
+                c: 1,
+                e: "Kemoreseptörler (burun ve dil) için uyarıcı maddelerin mutlaka sıvı (mukus/tükürük) içinde çözünmesi şarttır."
+            },
+            {
+                q: "Aşağıdaki duyulardan hangisinden gelen impulslar talamusa uğramadan doğrudan beyin kabuğuna iletilir?",
+                a: ["Görsel uyarılar", "İşitsel uyarılar", "Koku uyarıları", "Dokunma duyusu", "Tat duyusu"],
+                c: 2,
+                e: "Koku duyusu talamusa uğramayan tek duyudur. Diğer tüm duyular talamusta sınıflandırılarak beyin kabuğuna gider."
+            },
+            {
+                q: "Bir uyarı şiddetinin artması (örneğin ılık sudan sıcak suya geçiş) aşağıdakilerden hangisini değiştirmez?",
+                a: ["İmpulsun iletim hızı", "Birim zamanda oluşan impuls sayısı", "Uyarılacak nöron sayısı", "Beyne ulaşan toplam impuls sayısı", "Tepki şiddeti"],
+                c: 0,
+                e: "Nöronun yapısı değişmediği sürece impulsun hızı ve büyüklüğü değişmez. Değişen şey impuls frekansıdır (sayısı)."
+            },
+            {
+                q: "Bir nöronun eşik değerinin altındaki uyarılara tepki vermeyip, eşik değer ve üzerindeki uyarılara aynı şiddette cevap vermesine ne denir?",
+                a: ["Polarizasyon", "Sinaps", "Refleks", "Ya hep ya hiç prensibi", "Dormansi"],
+                c: 3,
+                e: "Bu kural tek bir sinir teli veya kas teli için geçerlidir. Sinir demetlerinde bu kural görülmez (Merdiven etkisi)."
+            },
+            {
+                q: "Sinapslarda impuls iletimini sağlayan kimyasal maddelere ne ad verilir?",
+                a: ["Hormon", "Enzim", "Nörotransmitter", "Antikor", "Reseptör"],
+                c: 2,
+                e: "Asetilkolin, dopamin, adrenalin gibi maddeler nörotransmitterdir ve sinapslarda kimyasal iletim sağlarlar."
+            },
+            {
+                q: "Miyelinli bir nöronda impuls iletimi sırasında elektriksel değişimin sadece Ranvier boğumlarında gerçekleşmesine ne denir?",
+                a: ["Depolarizasyon", "Saltatorik (Atlamalı) iletim", "Aktif taşıma", "Pasif yayılım", "Ototropizma"],
+                c: 1,
+                e: "Miyelin kılıf yalıtım sağlar. İmpuls boğumdan boğuma atlayarak çok daha hızlı iletilir."
+            },
+            {
+                q: "Bir nöronda impuls iletimi sırasında hangisinin miktarında azalma görülmesi beklenir?",
+                a: ["Karbondioksit", "Isı", "ATP", "Laktik asit", "Glikojen"],
+                c: 2,
+                e: "İmpuls iletimi metabolik olarak aktif bir olaydır. ATP, glikoz ve oksijen harcanır."
+            },
+            {
+                q: "Gözdeki çubuk hücrelerinde bulunan ve karanlıkta görmeyi sağlayan, sentezi için A vitamini gereken pigment hangisidir?",
+                a: ["Klorofil", "Melanin", "Rodopsin", "Hemoglobin", "Fikosiyanin"],
+                c: 2,
+                e: "Rodopsin karanlıkta görmeyi sağlar. A vitamini eksikliğinde gece körlüğü oluşur."
+            },
+            {
+                q: "İmpuls iletim yönü bir nöron içerisinde aşağıdakilerden hangisinde doğru verilmiştir?",
+                a: ["Akson -> Dendrit", "Dendrit -> Akson", "Gövde -> Dendrit", "Akson -> Gövde", "Reseptör -> Akson"],
+                c: 1,
+                e: "Bir nöron içinde iletim dendritten aksona doğrudur. Sinapslarda ise aksondan dendrite doğrudur."
+            },
+            {
+                q: "Nöronun dinlenme halindeki (polarize) iç ve dış yük durumu nasıldır?",
+                a: ["İç (+), Dış (-)", "İç (-), Dış (+)", "İç (-), Dış (-)", "İç (+), Dış (+)", "İç (0), Dış (+)"],
+                c: 1,
+                e: "Polarizasyon durumunda sodyum-potasyum pompası etkisiyle dış taraf pozitif (+), iç taraf negatif (-) yüklüdür."
+            }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+        let timer;
+        let timeLeft = 30;
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSfx(freq, type) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = type || 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.5);
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function startQuiz() {
+            currentIdx = 0;
+            score = 0;
+            showTab('quiz');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentIdx];
+            document.getElementById('question-counter').innerText = `${currentIdx + 1} / ${questions.length}`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('current-score').innerText = score;
+            document.getElementById('explanation-container').classList.add('hidden');
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 md:p-5 rounded-2xl border-2 border-slate-100 hover:border-indigo-300 hover:bg-indigo-50 transition-all font-semibold text-slate-700 bg-white shadow-sm";
+                btn.innerHTML = `<span class="inline-block w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 text-center leading-8 mr-3 text-sm">${String.fromCharCode(65+i)}</span> ${opt}`;
+                btn.onclick = () => handleAnswer(i);
+                container.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        function handleAnswer(idx) {
+            clearInterval(timer);
+            const q = questions[currentIdx];
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => b.disabled = true);
+
+            if (idx === q.c) {
+                btns[idx].classList.replace('border-slate-100', 'border-emerald-500');
+                btns[idx].classList.add('bg-emerald-50', 'text-emerald-900');
+                score += 10;
+                playSfx(880, 'triangle'); // Correct
+            } else {
+                if (idx !== -1) {
+                    btns[idx].classList.replace('border-slate-100', 'border-rose-500');
+                    btns[idx].classList.add('bg-rose-50', 'text-rose-900');
+                }
+                btns[q.c].classList.replace('border-slate-100', 'border-emerald-500');
+                btns[q.c].classList.add('bg-emerald-50');
+                playSfx(220, 'square'); // Wrong
+            }
+
+            document.getElementById('explanation-text').innerText = q.e;
+            document.getElementById('explanation-container').classList.remove('hidden');
+            
+            document.getElementById('next-btn').onclick = () => {
+                currentIdx++;
+                if (currentIdx < questions.length) loadQuestion();
+                else finalize();
+            };
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 30;
+            const timerEl = document.getElementById('timer');
+            timerEl.classList.remove('timer-red');
+            timerEl.innerText = `${timeLeft}s`;
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                timerEl.innerText = `${timeLeft}s`;
+                if (timeLeft <= 5) {
+                    timerEl.classList.add('timer-red');
+                    playSfx(440, 'sine'); // Warning beep
+                }
+                if (timeLeft <= 0) {
+                    handleAnswer(-1);
+                }
+            }, 1000);
+        }
+
+        function finalize() {
+            showTab('sonuc');
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-correct').innerText = score / 10;
+            
+            const eval = document.getElementById('eval-box');
+            if (score >= 90) eval.innerHTML = "<b>Dahi Seviyesi!</b> Sinir sistemini adeta kendi sistemin gibi çözmüşsün. Naci Hoca senden derece bekliyor!";
+            else if (score >= 60) eval.innerHTML = "<b>Güzel Sonuç!</b> Temel mekanizmalar oturmuş. Koku ve Talamus gibi istisnalara biraz daha dikkat edersen 12'den vurursun.";
+            else eval.innerHTML = "<b>Yolun Başındasın.</b> Üzülme! Keşfet bölümündeki tüyoları tekrar oku ve eşik değerini aşana kadar denemeye devam et!";
+        }
+    </script>
+</body>
+</html>
